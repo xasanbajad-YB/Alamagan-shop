@@ -85,25 +85,24 @@
             margin-bottom: 24px;
         }
 
-        .form-group {
-            margin-bottom: 16px;
-        }
+        .form-group { margin-bottom: 14px; }
 
         .form-group label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
             color: #334155;
         }
 
         .form-control {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             border: 1px solid #cbd5e1;
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 14px;
             outline: none;
+            background: #ffffff;
             transition: border-color 0.2s;
         }
 
@@ -126,28 +125,11 @@
             transition: all 0.2s;
         }
 
-        .btn-primary {
-            background: var(--primary-light);
-            color: white;
-        }
-
+        .btn-primary { background: var(--primary-light); color: white; }
         .btn-primary:hover { background: var(--primary-hover); }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-
-        .btn-warning {
-            background: var(--warning);
-            color: white;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
         .btn-block { width: 100%; }
 
         /* ==================== APP LAYOUT ==================== */
@@ -255,10 +237,7 @@
             color: #cbd5e1;
         }
 
-        .curr-btn.active {
-            background: var(--primary-light);
-            color: white;
-        }
+        .curr-btn.active { background: var(--primary-light); color: white; }
 
         .content-area {
             padding: 16px;
@@ -284,18 +263,8 @@
             margin-bottom: 16px;
         }
 
-        .stat-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .stat-val {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0f172a;
-        }
+        .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+        .stat-val { font-size: 20px; font-weight: 800; color: #0f172a; }
 
         .section-header {
             display: flex;
@@ -306,11 +275,36 @@
             gap: 10px;
         }
 
-        .section-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #0f172a;
+        .section-title { font-size: 17px; font-weight: 700; color: #0f172a; }
+
+        /* ==================== SIMPLE STOCK CALCULATOR ==================== */
+        .simple-stock-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
         }
+
+        .calc-summary {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 14px;
+            margin-bottom: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .calc-pill {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #dcfce7;
+        }
+
+        .calc-pill-label { font-size: 12px; color: #64748b; font-weight: 600; }
+        .calc-pill-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
 
         /* ==================== POS LAYOUT ==================== */
         .pos-layout {
@@ -361,11 +355,7 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        .qty-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
 
         .qty-btn {
             width: 30px;
@@ -379,9 +369,7 @@
         }
 
         /* ==================== TABLES ==================== */
-        .table-wrap {
-            overflow-x: auto;
-        }
+        .table-wrap { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -396,13 +384,8 @@
             white-space: nowrap;
         }
 
-        th {
-            background: #f8fafc;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
+        th { background: #f8fafc; color: var(--text-muted); font-weight: 700; }
 
-        /* ==================== FORM ROW ==================== */
         .form-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -441,7 +424,6 @@
         .m-btn.active { color: var(--primary-light); }
         .m-icon { font-size: 16px; }
 
-        /* ==================== DESKTOP RESPONSIVE ==================== */
         @media (min-width: 768px) {
             #mainApp { padding-bottom: 0; }
             .sidebar { display: flex; }
@@ -453,6 +435,7 @@
             .pos-layout { grid-template-columns: 1.5fr 1fr; align-items: start; }
             .products-grid { grid-template-columns: repeat(3, 1fr); }
             .form-grid { grid-template-columns: repeat(4, 1fr); }
+            .simple-stock-grid { grid-template-columns: repeat(2, 1fr); }
             .content-area { padding: 24px; }
         }
     </style>
@@ -613,19 +596,56 @@
                     </div>
                 </section>
 
-                <!-- TAB 3: STOCK (ALAABTA) -->
+                <!-- TAB 3: STOCK (HAB FUDUD OO AUTOMATIC AH) -->
                 <section id="tab-stock" class="tab-content hidden">
                     <div class="card">
-                        <h3 class="section-title" style="margin-bottom: 12px;">Ku Dar Alaab Cusub (Stock)</h3>
-                        <form id="addProductForm" class="form-grid">
-                            <input type="text" id="prodName" class="form-control" required placeholder="Magaca alaabta (tusaale: Sokor 1kg)">
-                            <input type="number" step="any" id="prodCost" class="form-control" required placeholder="Qiimaha Soo-deynta (KSH)">
-                            <input type="number" step="any" id="prodPrice" class="form-control" required placeholder="Qiimaha Iibka (KSH)">
-                            <input type="number" id="prodQty" class="form-control" required placeholder="Tirada (Stock)">
-                            <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">+ Kaydi Alaabta</button>
+                        <div class="section-header">
+                            <div>
+                                <h3 class="section-title">Ku Dar Alaab Cusub (Stock)</h3>
+                                <p style="font-size: 12px; color: var(--text-muted);">Geli tirada xabada iyo lacagta aad soo bixisay — nidaamku iskiis ayuu kuu siinayaa qiimaha 1 xabo!</p>
+                            </div>
+                        </div>
+
+                        <form id="addProductForm">
+                            <div class="simple-stock-grid">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>1. Magaca Alaabta</label>
+                                    <input type="text" id="prodName" class="form-control" required placeholder="Tusaale: Buskud, Soodho, Gasac Kalluun">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>2. Wadarta Tirada Xabada (Total Pieces)</label>
+                                    <input type="number" id="prodQty" oninput="calculateSimpleCost()" class="form-control" min="1" required placeholder="Tusaale: 24">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>3. Wadarta Lacagta Aad Soo Bixisay (KSH)</label>
+                                    <input type="number" step="any" id="totalBatchCost" oninput="calculateSimpleCost()" class="form-control" min="0" required placeholder="Tusaale: 1200">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label>4. Qiimaha Aad Ku Iibinayso 1 Xabo (KSH)</label>
+                                    <input type="number" step="any" id="prodPrice" oninput="calculateSimpleCost()" class="form-control" min="0" required placeholder="Tusaale: 60">
+                                </div>
+                            </div>
+
+                            <!-- XISAABTA AUTOMATIC-GA AH -->
+                            <div class="calc-summary">
+                                <div class="calc-pill">
+                                    <div class="calc-pill-label">Qiimaha 1 Xabo Lagaa Gaday (Cost)</div>
+                                    <div id="displayUnitCost" class="calc-pill-val" style="color: #dc2626;">KSH 0.00</div>
+                                </div>
+                                <div class="calc-pill">
+                                    <div class="calc-pill-label">Faa'iidada 1-kii Xabo (Profit)</div>
+                                    <div id="displayUnitProfit" class="calc-pill-val" style="color: #16a34a;">KSH 0.00</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">+ Kaydi Alaabta & Ku Dar Stock-ga</button>
                         </form>
                     </div>
 
+                    <!-- LIISKA ALAABTA -->
                     <div class="card">
                         <h3 class="section-title" style="margin-bottom: 12px;">Liiska Alaabta Bakhaarka</h3>
                         <div class="table-wrap">
@@ -633,11 +653,11 @@
                                 <thead>
                                     <tr>
                                         <th>Alaabta</th>
-                                        <th>Qiimaha Asalka</th>
-                                        <th>Qiimaha Iibka</th>
+                                        <th>Qiimaha 1 Xabo (Cost)</th>
+                                        <th>Qiimaha Iibka (Sell)</th>
                                         <th>Faa'iidada/Xabo</th>
-                                        <th>Stock</th>
-                                        <th>Tirtir</th>
+                                        <th>Stock (Xabo)</th>
+                                        <th>Kordhi / Tirtir</th>
                                     </tr>
                                 </thead>
                                 <tbody id="stockTableBody"></tbody>
@@ -753,15 +773,15 @@
 
     <script>
         // ==================== XOGTA DUKAANKA (DATABASE) ====================
-        let storeData = JSON.parse(localStorage.getItem('alamagan_shop_db')) || {
+        let storeData = JSON.parse(localStorage.getItem('alamagan_shop_db_v3')) || {
             auth: { user: 'admin', pass: 'alamagan2026' },
             currency: 'KSH',
             rate: 130,
             products: [
-                { id: 1, name: 'Sokor 1kg', cost: 130, price: 160, qty: 40 },
-                { id: 2, name: 'Bariis Basmati 1kg', cost: 180, price: 220, qty: 25 },
-                { id: 3, name: 'Saliid 1 Litir', cost: 240, price: 290, qty: 4 },
-                { id: 4, name: 'Caano Boore 400g', cost: 450, price: 520, qty: 15 }
+                { id: 1, name: 'Buskud', cost: 15, price: 20, qty: 48 },
+                { id: 2, name: 'Soodho Cabitaan', cost: 50, price: 60, qty: 24 },
+                { id: 3, name: 'Gasac Kalluun', cost: 110, price: 130, qty: 24 },
+                { id: 4, name: 'Shaambo & Oomo', cost: 20, price: 30, qty: 30 }
             ],
             customers: [
                 { id: 1, name: 'Maxamed Cali', phone: '0722000111', debt: 1200 },
@@ -774,7 +794,7 @@
         let cart = [];
 
         function saveDB() {
-            localStorage.setItem('alamagan_shop_db', JSON.stringify(storeData));
+            localStorage.setItem('alamagan_shop_db_v3', JSON.stringify(storeData));
             renderAll();
         }
 
@@ -819,7 +839,7 @@
 
         function formatMoney(amountInKSH) {
             if (storeData.currency === 'KSH') {
-                return 'KSH ' + Number(amountInKSH).toLocaleString();
+                return 'KSH ' + Number(amountInKSH).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
             } else {
                 return '$' + (Number(amountInKSH) / storeData.rate).toFixed(2);
             }
@@ -839,6 +859,77 @@
             if (mBtn) mBtn.classList.add('active');
         }
 
+        // ==================== SIMPLE STOCK CALCULATOR ====================
+        function calculateSimpleCost() {
+            const qty = Number(document.getElementById('prodQty').value) || 0;
+            const totalCost = Number(document.getElementById('totalBatchCost').value) || 0;
+            const sellPrice = Number(document.getElementById('prodPrice').value) || 0;
+
+            const unitCost = qty > 0 ? (totalCost / qty) : 0;
+            const unitProfit = sellPrice > 0 ? (sellPrice - unitCost) : 0;
+
+            document.getElementById('displayUnitCost').innerText = `KSH ${unitCost.toFixed(2)}`;
+            const profitEl = document.getElementById('displayUnitProfit');
+            if (sellPrice > 0) {
+                profitEl.innerText = `KSH ${unitProfit.toFixed(2)}`;
+                profitEl.style.color = unitProfit >= 0 ? '#16a34a' : '#dc2626';
+            } else {
+                profitEl.innerText = 'KSH 0.00';
+                profitEl.style.color = '#64748b';
+            }
+        }
+
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('prodName').value.trim();
+            const qty = Number(document.getElementById('prodQty').value) || 0;
+            const totalCost = Number(document.getElementById('totalBatchCost').value) || 0;
+            const sellPrice = Number(document.getElementById('prodPrice').value) || 0;
+
+            if (qty <= 0 || sellPrice <= 0) {
+                return alert('Fadlan geli tirada iyo qiimaha iibka ee saxda ah!');
+            }
+
+            const unitCost = Number((totalCost / qty).toFixed(2));
+
+            const existing = storeData.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                existing.qty += qty;
+                existing.cost = unitCost;
+                existing.price = sellPrice;
+            } else {
+                storeData.products.push({
+                    id: Date.now(),
+                    name: name,
+                    cost: unitCost,
+                    price: sellPrice,
+                    qty: qty
+                });
+            }
+
+            this.reset();
+            calculateSimpleCost();
+            saveDB();
+            alert(`Alaabta waa la kaydiyay! Qiimaha 1 xabo: KSH ${unitCost.toFixed(2)}`);
+        });
+
+        function addMoreStockQuick(id) {
+            const prod = storeData.products.find(p => p.id === id);
+            if (!prod) return;
+            const addQty = prompt(`Immisa xabo ayaad ku daraysaa "${prod.name}"?`);
+            if (addQty && !isNaN(addQty) && Number(addQty) > 0) {
+                prod.qty += Number(addQty);
+                saveDB();
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Ma hubtaa inaad tirtirto alaabtan?')) {
+                storeData.products = storeData.products.filter(p => p.id !== id);
+                saveDB();
+            }
+        }
+
         // ==================== POS / IIBKA ====================
         function renderPOSProducts() {
             const query = document.getElementById('posSearch').value.toLowerCase();
@@ -850,7 +941,7 @@
                 grid.innerHTML += `
                     <div onclick="${out ? '' : `addToCart(${p.id})`}" class="prod-item ${out ? 'out' : ''}">
                         <div>
-                            <span class="badge ${p.qty <= 5 ? 'badge-red' : 'badge-green'}">${p.qty} haray</span>
+                            <span class="badge ${p.qty <= 10 ? 'badge-red' : 'badge-green'}">${p.qty} haray</span>
                             <div style="font-weight: 700; font-size: 14px; margin-top: 8px; color: #0f172a;">${p.name}</div>
                         </div>
                         <div style="font-weight: 800; font-size: 15px; color: var(--primary-light); margin-top: 10px;">
@@ -959,27 +1050,6 @@
             clearCart();
             saveDB();
             alert(type === 'cash' ? 'Iibka Cash-ka waa la diiwaangeliyay!' : 'Deynta waa lagu qoray buugga macmiilka!');
-        }
-
-        // ==================== STOCK MANAGEMENT ====================
-        document.getElementById('addProductForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            storeData.products.push({
-                id: Date.now(),
-                name: document.getElementById('prodName').value,
-                cost: Number(document.getElementById('prodCost').value),
-                price: Number(document.getElementById('prodPrice').value),
-                qty: Number(document.getElementById('prodQty').value)
-            });
-            this.reset();
-            saveDB();
-        });
-
-        function deleteProduct(id) {
-            if (confirm('Ma hubtaa inaad tirtirto alaabtan?')) {
-                storeData.products = storeData.products.filter(p => p.id !== id);
-                saveDB();
-            }
         }
 
         // ==================== BOOK DEYNTA ====================
@@ -1091,7 +1161,7 @@
 
             // Low Stock
             const lowBox = document.getElementById('lowStockList');
-            const lowItems = storeData.products.filter(p => p.qty <= 5);
+            const lowItems = storeData.products.filter(p => p.qty <= 10);
             lowBox.innerHTML = lowItems.length ? '' : '<p style="font-size:13px; color:#16a34a;">Dhammaan alaabtu way buuxdaa!</p>';
             lowItems.forEach(p => {
                 lowBox.innerHTML += `
@@ -1107,10 +1177,13 @@
                 <tr>
                     <td style="font-weight:700;">${p.name}</td>
                     <td>${formatMoney(p.cost)}</td>
-                    <td>${formatMoney(p.price)}</td>
+                    <td style="font-weight:700;">${formatMoney(p.price)}</td>
                     <td style="color:var(--primary-light); font-weight:700;">${formatMoney(p.price - p.cost)}</td>
-                    <td><span class="badge ${p.qty <= 5 ? 'badge-red' : 'badge-green'}">${p.qty}</span></td>
-                    <td><button onclick="deleteProduct(${p.id})" style="background:none; border:none; color:#dc2626; cursor:pointer; font-weight:700;">Tirtir</button></td>
+                    <td><span class="badge ${p.qty <= 10 ? 'badge-red' : 'badge-green'}">${p.qty}</span></td>
+                    <td>
+                        <button onclick="addMoreStockQuick(${p.id})" style="background:#dcfce7; border:none; color:#15803d; padding:4px 8px; border-radius:6px; cursor:pointer; font-weight:700; margin-right:6px;">+ Kordhi</button>
+                        <button onclick="deleteProduct(${p.id})" style="background:none; border:none; color:#dc2626; cursor:pointer; font-weight:700;">Tirtir</button>
+                    </td>
                 </tr>
             `).join('');
 
