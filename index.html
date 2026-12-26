@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alamagan Shop - Maamulka Dukaanka</title>
+    <style>
+        :root {
+            --primary: #0d3b2e;
+            --primary-light: #16a34a;
+            --primary-hover: #15803d;
+            --bg-body: #f3f6f4;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --warning: #d97706;
+            --info: #2563eb;
+            --info-bg: #eff6ff;
+            --success-bg: #f0fdf4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ==================== LOGIN SCREEN ==================== */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: linear-gradient(135deg, #0d3b2e 0%, #062119 100%);
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: var(--primary-light);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .login-sub {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-block { width: 100%; }
+
+        /* ==================== APP LAYOUT ==================== */
+        #mainApp {
+            display: flex;
+            min-height: 100vh;
+            padding-bottom: 72px;
+        }
+
+        .sidebar {
+            display: none;
+            width: 250px;
+            background: var(--primary);
+            color: #e2e8f0;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 16px;
+            flex-shrink: 0;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .nav-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+        .nav-btn.active { background: var(--primary-light); color: white; font-weight: 600; }
+
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: var(--primary);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .currency-switch {
+            background: rgba(0,0,0,0.25);
+            padding: 4px;
+            border-radius: 10px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .curr-btn {
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: #cbd5e1;
+        }
+
+        .curr-btn.active {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .content-area {
+            padding: 16px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ==================== CARDS & GRIDS ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* ==================== POS LAYOUT ==================== */
+        .pos-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .prod-item {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .prod-item:active { transform: scale(0.97); }
+        .prod-item:hover { border-color: var(--primary-light); }
+        .prod-item.out { opacity: 0.5; cursor: not-allowed; border-color: #fecaca; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-green { background: var(--success-bg); color: var(--primary-light); }
+        .badge-red { background: var(--danger-bg); color: var(--danger); }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* ==================== TABLES ==================== */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* ==================== FORM ROW ==================== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        /* ==================== MOBILE BOTTOM NAV ==================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px;
+            z-index: 30;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .m-btn {
+            border: none;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .m-btn.active { color: var(--primary-light); }
+        .m-icon { font-size: 16px; }
+
+        /* ==================== DESKTOP RESPONSIVE ==================== */
+        @media (min-width: 768px) {
+            #mainApp { padding-bottom: 0; }
+            .sidebar { display: flex; }
+            .bottom-nav { display: none; }
+            .topbar { background: #ffffff; color: #0f172a; }
+            .currency-switch { background: #f1f5f9; }
+            .curr-btn { color: #475569; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .pos-layout { grid-template-columns: 1.5fr 1fr; align-items: start; }
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .form-grid { grid-template-columns: repeat(4, 1fr); }
+            .content-area { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. BOGGA LOGIN-KA ==================== -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">AS</div>
+            <h1 class="login-title">Alamagan Shop</h1>
+            <p class="login-sub">Nidaamka Maamulka Dukaanka, Cash & Book Deynta</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Magaca Isticmaalaha (Username)</label>
+                    <input type="text" id="loginUser" class="form-control" required placeholder="Geli username">
+                </div>
+                <div class="form-group">
+                    <label>Erayga Sirta ah (Password)</label>
+                    <input type="password" id="loginPass" class="form-control" required placeholder="••••••••">
+                </div>
+                <p id="loginError" class="hidden" style="color: #dc2626; font-size: 13px; margin-bottom: 12px; font-weight: 600;">
+                    Magaca ama baasweerku waa khalad!
+                </p>
+                <button type="submit" class="btn btn-primary btn-block">Soo Gal Dukaanka</button>
+            </form>
+            <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-top: 18px;">
+                Default: <strong>admin</strong> / <strong>alamagan2026</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== 2. NIDAAMKA DUKAANKA ==================== -->
+    <div id="mainApp" class="hidden">
+
+        <!-- SIDEBAR (DESKTOP) -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand-box">
+                    <div class="brand-icon">AS</div>
+                    <div>
+                        <div style="font-weight: 700; color: white; font-size: 16px;">Alamagan Shop</div>
+                        <div style="font-size: 11px; color: #86efac;">Cash & Credit POS</div>
+                    </div>
+                </div>
+                <nav class="nav-list">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active">📊 Guudmar (Dashboard)</button>
+                    <button onclick="switchTab('pos')" id="nav-pos" class="nav-btn">🛒 Iibka Cusub (POS)</button>
+                    <button onclick="switchTab('stock')" id="nav-stock" class="nav-btn">📦 Alaabta (Stock)</button>
+                    <button onclick="switchTab('credit')" id="nav-credit" class="nav-btn">📒 Book Deynta</button>
+                    <button onclick="switchTab('expenses')" id="nav-expenses" class="nav-btn">💸 Kharashaadka</button>
+                    <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn">⚙️ Settings & Backup</button>
+                </nav>
+            </div>
+            <button onclick="logout()" class="nav-btn" style="color: #fca5a5;">🚪 Ka Bax (Logout)</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <div style="font-weight: 800; font-size: 17px;">Alamagan Shop</div>
+                    <div id="currentDate" style="font-size: 11px; opacity: 0.8;"></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="currency-switch">
+                        <button onclick="setCurrency('KSH')" id="btn-KSH" class="curr-btn active">KSH</button>
+                        <button onclick="setCurrency('USD')" id="btn-USD" class="curr-btn">USD ($)</button>
+                    </div>
+                    <button onclick="logout()" style="background: rgba(220,38,38,0.2); border:none; color:#fca5a5; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">Bax</button>
+                </div>
+            </header>
+
+            <main class="content-area">
+
+                <!-- TAB 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content">
+                    <div class="section-header">
+                        <div>
+                            <h2 class="section-title">Warbixinta Guud</h2>
+                            <p style="font-size: 12px; color: var(--text-muted);">Xisaabta dukaanka iyo xaaladda bakhaarka</p>
+                        </div>
+                        <button onclick="switchTab('pos')" class="btn btn-primary">+ Iib Cusub</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="stat-label">Wadarta Iibka (Sales)</div>
+                            <div id="stat-sales" class="stat-val" style="color: var(--primary-light);">KSH 0</div>
+                        </div>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="stat-label">Faa'iidada Saafiga (Net Profit)</div>
+                            <div id="stat-profit" class="stat-val" style="color: var(--info);">KSH 0</div>
+                        </div>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="stat-label">Deynta Kaa Maqan (Credit)</div>
+                            <div id="stat-credit" class="stat-val" style="color: var(--warning);">KSH 0</div>
+                        </div>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="stat-label">Kharashaadka (Expenses)</div>
+                            <div id="stat-expenses" class="stat-val" style="color: var(--danger);">KSH 0</div>
+                        </div>
+                    </div>
+
+                    <div class="pos-layout">
+                        <div class="card">
+                            <div class="section-header">
+                                <h3 class="section-title" style="font-size: 15px;">Iibkii Ugu Dambeeyay (Cash & Deyn)</h3>
+                            </div>
+                            <div id="recentSalesList"></div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-header">
+                                <h3 class="section-title" style="font-size: 15px;">Digniinta Stock-ga (Alaabta Yar)</h3>
+                            </div>
+                            <div id="lowStockList"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: POS (IIBKA CUSUB) -->
+                <section id="tab-pos" class="tab-content hidden">
+                    <div class="pos-layout">
+                        <!-- ALAABTA LA DOORANAYO -->
+                        <div class="card">
+                            <h3 class="section-title" style="margin-bottom: 10px;">Dooro Alaabta</h3>
+                            <input type="text" id="posSearch" onkeyup="renderPOSProducts()" class="form-control" placeholder="Raadi magaca alaabta...">
+                            <div id="posProductGrid" class="products-grid"></div>
+                        </div>
+
+                        <!-- SANDUUQA XISAABTA (CART) -->
+                        <div class="card" style="position: sticky; top: 75px;">
+                            <div class="section-header">
+                                <h3 class="section-title">Iibka Hadda (Cart)</h3>
+                                <button onclick="clearCart()" style="background:none; border:none; color:var(--danger); font-size:12px; font-weight:700; cursor:pointer;">Tirtir</button>
+                            </div>
+                            <div id="cartItems" style="max-height: 260px; overflow-y: auto; margin-bottom: 14px;"></div>
+
+                            <div style="border-top: 2px solid var(--border-color); padding-top: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-weight: 700; font-size: 15px;">Wadarta Guud:</span>
+                                <span id="cartTotal" style="font-weight: 800; font-size: 22px; color: var(--primary-light);">KSH 0</span>
+                            </div>
+
+                            <!-- QAYBTA DOONASHADA MACMIILKA DEYNTA -->
+                            <div id="creditSelectBox" class="hidden" style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 12px; margin-bottom: 12px;">
+                                <label style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Dooro Macmiilka Deynta Qaadanaya:</label>
+                                <select id="creditCustomerSelect" class="form-control" style="margin-bottom: 8px;"></select>
+                                <button onclick="completeSale('credit')" class="btn btn-warning btn-block">Xaqiiji Deynta</button>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <button onclick="completeSale('cash')" class="btn btn-primary">💵 Iibi Cash</button>
+                                <button onclick="toggleCreditBox()" class="btn btn-warning">📒 Ku Qor Deyn</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: STOCK (ALAABTA) -->
+                <section id="tab-stock" class="tab-content hidden">
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Ku Dar Alaab Cusub (Stock)</h3>
+                        <form id="addProductForm" class="form-grid">
+                            <input type="text" id="prodName" class="form-control" required placeholder="Magaca alaabta (tusaale: Sokor 1kg)">
+                            <input type="number" step="any" id="prodCost" class="form-control" required placeholder="Qiimaha Soo-deynta (KSH)">
+                            <input type="number" step="any" id="prodPrice" class="form-control" required placeholder="Qiimaha Iibka (KSH)">
+                            <input type="number" id="prodQty" class="form-control" required placeholder="Tirada (Stock)">
+                            <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1;">+ Kaydi Alaabta</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Liiska Alaabta Bakhaarka</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Alaabta</th>
+                                        <th>Qiimaha Asalka</th>
+                                        <th>Qiimaha Iibka</th>
+                                        <th>Faa'iidada/Xabo</th>
+                                        <th>Stock</th>
+                                        <th>Tirtir</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stockTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: BOOK DEYNTA (CREDIT BOOK) -->
+                <section id="tab-credit" class="tab-content hidden">
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Ku Dar Macmiil Cusub (Book Deyn)</h3>
+                        <form id="addCustomerForm" class="form-grid">
+                            <input type="text" id="custName" class="form-control" required placeholder="Magaca Macmiilka">
+                            <input type="text" id="custPhone" class="form-control" required placeholder="Lambarka Taleefanka">
+                            <input type="number" step="any" id="custInitialDebt" class="form-control" placeholder="Deyn hore (KSH - haddii jirto)">
+                            <button type="submit" class="btn btn-primary">+ Ku Dar Buugga</button>
+                        </form>
+                    </div>
+
+                    <div id="creditCardsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;"></div>
+                </section>
+
+                <!-- TAB 5: EXPENSES (KHARASHAADKA) -->
+                <section id="tab-expenses" class="tab-content hidden">
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Qor Kharash Baxay (Expense)</h3>
+                        <form id="addExpenseForm" class="form-grid">
+                            <input type="text" id="expTitle" class="form-control" required placeholder="Faahfaahin (tusaale: Kirada, Korontada)">
+                            <input type="number" step="any" id="expAmount" class="form-control" required placeholder="Lacagta (KSH)">
+                            <button type="submit" class="btn btn-danger">+ Diiwaangeli Kharashka</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Liiska Kharashaadka</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Faahfaahin</th>
+                                        <th>Taariikhda</th>
+                                        <th>Lacagta</th>
+                                        <th>Tirtir</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: SETTINGS & BACKUP -->
+                <section id="tab-settings" class="tab-content hidden">
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Beddel Username & Password</h3>
+                        <div class="form-grid">
+                            <input type="text" id="newUsername" class="form-control" placeholder="Username cusub">
+                            <input type="password" id="newPassword" class="form-control" placeholder="Password cusub">
+                            <button onclick="updateCredentials()" class="btn btn-primary">Kaydi Baasweerka</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 12px;">Sarifka Lacagta (1 USD = ? KSH)</h3>
+                        <div style="display: flex; gap: 10px; max-width: 400px;">
+                            <input type="number" id="exchangeRateInput" class="form-control" value="130">
+                            <button onclick="saveExchangeRate()" class="btn btn-primary">Xarey</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="section-title" style="margin-bottom: 8px;">Kaydinta Xogta (Backup & Restore)</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                            Soo deji xogta dukaankaaga si aysan weligeed u lumin, ama dib ugu soo celi xog hore.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <button onclick="exportData()" class="btn btn-primary">⬇️ Soo Deji Backup (Kayd)</button>
+                            <label class="btn btn-secondary" style="cursor: pointer;">
+                                ⬆️ Soo Geli Backup
+                                <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- BOTTOM NAVIGATION (MOBILE / SAMSUNG) -->
+        <nav class="bottom-nav">
+            <button onclick="switchTab('dashboard')" id="m-nav-dashboard" class="m-btn active">
+                <span class="m-icon">📊</span><span>Guudmar</span>
+            </button>
+            <button onclick="switchTab('pos')" id="m-nav-pos" class="m-btn">
+                <span class="m-icon">🛒</span><span>Iibi</span>
+            </button>
+            <button onclick="switchTab('stock')" id="m-nav-stock" class="m-btn">
+                <span class="m-icon">📦</span><span>Stock</span>
+            </button>
+            <button onclick="switchTab('credit')" id="m-nav-credit" class="m-btn">
+                <span class="m-icon">📒</span><span>Deynta</span>
+            </button>
+            <button onclick="switchTab('expenses')" id="m-nav-expenses" class="m-btn">
+                <span class="m-icon">💸</span><span>Kharash</span>
+            </button>
+            <button onclick="switchTab('settings')" id="m-nav-settings" class="m-btn">
+                <span class="m-icon">⚙️</span><span>Settings</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        // ==================== XOGTA DUKAANKA (DATABASE) ====================
+        let storeData = JSON.parse(localStorage.getItem('alamagan_shop_db')) || {
+            auth: { user: 'admin', pass: 'alamagan2026' },
+            currency: 'KSH',
+            rate: 130,
+            products: [
+                { id: 1, name: 'Sokor 1kg', cost: 130, price: 160, qty: 40 },
+                { id: 2, name: 'Bariis Basmati 1kg', cost: 180, price: 220, qty: 25 },
+                { id: 3, name: 'Saliid 1 Litir', cost: 240, price: 290, qty: 4 },
+                { id: 4, name: 'Caano Boore 400g', cost: 450, price: 520, qty: 15 }
+            ],
+            customers: [
+                { id: 1, name: 'Maxamed Cali', phone: '0722000111', debt: 1200 },
+                { id: 2, name: 'Faadumo Xasan', phone: '0711222333', debt: 450 }
+            ],
+            sales: [],
+            expenses: []
+        };
+
+        let cart = [];
+
+        function saveDB() {
+            localStorage.setItem('alamagan_shop_db', JSON.stringify(storeData));
+            renderAll();
+        }
+
+        // ==================== LOGIN & AUTH ====================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+            if (u === storeData.auth.user && p === storeData.auth.pass) {
+                sessionStorage.setItem('alamagan_logged', 'true');
+                showApp();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        function showApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('currentDate').innerText = new Date().toLocaleDateString('so-SO', {
+                weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+            });
+            document.getElementById('exchangeRateInput').value = storeData.rate;
+            setCurrency(storeData.currency);
+            renderAll();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('alamagan_logged');
+            location.reload();
+        }
+
+        if (sessionStorage.getItem('alamagan_logged') === 'true') showApp();
+
+        // ==================== CURRENCY (KSH / USD) ====================
+        function setCurrency(curr) {
+            storeData.currency = curr;
+            document.getElementById('btn-KSH').classList.toggle('active', curr === 'KSH');
+            document.getElementById('btn-USD').classList.toggle('active', curr === 'USD');
+            saveDB();
+        }
+
+        function formatMoney(amountInKSH) {
+            if (storeData.currency === 'KSH') {
+                return 'KSH ' + Number(amountInKSH).toLocaleString();
+            } else {
+                return '$' + (Number(amountInKSH) / storeData.rate).toFixed(2);
+            }
+        }
+
+        // ==================== TABS NAVIGATION ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const dBtn = document.getElementById('nav-' + tabName);
+            if (dBtn) dBtn.classList.add('active');
+
+            document.querySelectorAll('.m-btn').forEach(btn => btn.classList.remove('active'));
+            const mBtn = document.getElementById('m-nav-' + tabName);
+            if (mBtn) mBtn.classList.add('active');
+        }
+
+        // ==================== POS / IIBKA ====================
+        function renderPOSProducts() {
+            const query = document.getElementById('posSearch').value.toLowerCase();
+            const grid = document.getElementById('posProductGrid');
+            grid.innerHTML = '';
+
+            storeData.products.filter(p => p.name.toLowerCase().includes(query)).forEach(p => {
+                const out = p.qty <= 0;
+                grid.innerHTML += `
+                    <div onclick="${out ? '' : `addToCart(${p.id})`}" class="prod-item ${out ? 'out' : ''}">
+                        <div>
+                            <span class="badge ${p.qty <= 5 ? 'badge-red' : 'badge-green'}">${p.qty} haray</span>
+                            <div style="font-weight: 700; font-size: 14px; margin-top: 8px; color: #0f172a;">${p.name}</div>
+                        </div>
+                        <div style="font-weight: 800; font-size: 15px; color: var(--primary-light); margin-top: 10px;">
+                            ${formatMoney(p.price)}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(prodId) {
+            const prod = storeData.products.find(p => p.id === prodId);
+            if (!prod || prod.qty <= 0) return;
+            const existing = cart.find(c => c.id === prodId);
+            if (existing) {
+                if (existing.qty < prod.qty) existing.qty++;
+            } else {
+                cart.push({ id: prod.id, name: prod.name, price: prod.price, cost: prod.cost, qty: 1 });
+            }
+            renderCart();
+        }
+
+        function updateCartQty(prodId, delta) {
+            const item = cart.find(c => c.id === prodId);
+            const prod = storeData.products.find(p => p.id === prodId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.id !== prodId);
+            else if (item.qty > prod.qty) item.qty = prod.qty;
+            renderCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            document.getElementById('creditSelectBox').classList.add('hidden');
+            renderCart();
+        }
+
+        function renderCart() {
+            const box = document.getElementById('cartItems');
+            box.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                box.innerHTML = '<p style="text-align:center; color:#94a3b8; font-size:13px; padding:20px 0;">Dooro alaabta si aad u iibiso</p>';
+            }
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                box.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px;">${item.name}</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">${formatMoney(item.price)} x ${item.qty}</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="qty-btn">-</button>
+                            <span style="font-weight: 700; min-width: 18px; text-align:center;">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="qty-btn">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('cartTotal').innerText = formatMoney(total);
+        }
+
+        function toggleCreditBox() {
+            if (cart.length === 0) return alert('Fadlan marka hore dooro alaab!');
+            const box = document.getElementById('creditSelectBox');
+            box.classList.toggle('hidden');
+            const select = document.getElementById('creditCustomerSelect');
+            select.innerHTML = storeData.customers.map(c => `<option value="${c.id}">${c.name} (${c.phone})</option>`).join('');
+        }
+
+        function completeSale(type) {
+            if (cart.length === 0) return alert('Sanduuqu waa madhan yahay!');
+            let total = 0, profit = 0, itemsSummary = [];
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                profit += (item.price - item.cost) * item.qty;
+                itemsSummary.push(`${item.name} (${item.qty})`);
+                const prod = storeData.products.find(p => p.id === item.id);
+                if (prod) prod.qty -= item.qty;
+            });
+
+            let customerName = 'Cash';
+            if (type === 'credit') {
+                const custId = Number(document.getElementById('creditCustomerSelect').value);
+                const cust = storeData.customers.find(c => c.id === custId);
+                if (!cust) return alert('Fadlan marka hore ku dar macmiil qaybta Book Deynta!');
+                cust.debt += total;
+                customerName = 'Deyn: ' + cust.name;
+            }
+
+            storeData.sales.unshift({
+                id: Date.now(),
+                type,
+                customer: customerName,
+                items: itemsSummary.join(', '),
+                total,
+                profit,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+
+            clearCart();
+            saveDB();
+            alert(type === 'cash' ? 'Iibka Cash-ka waa la diiwaangeliyay!' : 'Deynta waa lagu qoray buugga macmiilka!');
+        }
+
+        // ==================== STOCK MANAGEMENT ====================
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            storeData.products.push({
+                id: Date.now(),
+                name: document.getElementById('prodName').value,
+                cost: Number(document.getElementById('prodCost').value),
+                price: Number(document.getElementById('prodPrice').value),
+                qty: Number(document.getElementById('prodQty').value)
+            });
+            this.reset();
+            saveDB();
+        });
+
+        function deleteProduct(id) {
+            if (confirm('Ma hubtaa inaad tirtirto alaabtan?')) {
+                storeData.products = storeData.products.filter(p => p.id !== id);
+                saveDB();
+            }
+        }
+
+        // ==================== BOOK DEYNTA ====================
+        document.getElementById('addCustomerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            storeData.customers.push({
+                id: Date.now(),
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                debt: Number(document.getElementById('custInitialDebt').value) || 0
+            });
+            this.reset();
+            saveDB();
+        });
+
+        function payDebt(custId) {
+            const cust = storeData.customers.find(c => c.id === custId);
+            const amount = prompt(`Geli lacagta uu bixiyay ${cust.name} (KSH):`);
+            if (amount && !isNaN(amount)) {
+                cust.debt = Math.max(0, cust.debt - Number(amount));
+                saveDB();
+            }
+        }
+
+        // ==================== EXPENSES ====================
+        document.getElementById('addExpenseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            storeData.expenses.unshift({
+                id: Date.now(),
+                title: document.getElementById('expTitle').value,
+                amount: Number(document.getElementById('expAmount').value),
+                date: new Date().toLocaleDateString()
+            });
+            this.reset();
+            saveDB();
+        });
+
+        function deleteExpense(id) {
+            storeData.expenses = storeData.expenses.filter(ex => ex.id !== id);
+            saveDB();
+        }
+
+        // ==================== SETTINGS & BACKUP ====================
+        function updateCredentials() {
+            const u = document.getElementById('newUsername').value.trim();
+            const p = document.getElementById('newPassword').value.trim();
+            if (u && p) {
+                storeData.auth = { user: u, pass: p };
+                saveDB();
+                alert('Username iyo Password waa la beddelay!');
+            }
+        }
+
+        function saveExchangeRate() {
+            const r = Number(document.getElementById('exchangeRateInput').value);
+            if (r > 0) {
+                storeData.rate = r;
+                saveDB();
+                alert('Sarifka waa la kaydiyay!');
+            }
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Alamagan_Shop_Backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                storeData = JSON.parse(e.target.result);
+                saveDB();
+                alert('Xogtii hore si guul ah ayaa loo soo celiyay!');
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== RENDER UI ====================
+        function renderAll() {
+            const totalSales = storeData.sales.reduce((sum, s) => sum + s.total, 0);
+            const grossProfit = storeData.sales.reduce((sum, s) => sum + s.profit, 0);
+            const totalExpenses = storeData.expenses.reduce((sum, e) => sum + e.amount, 0);
+            const totalCredit = storeData.customers.reduce((sum, c) => sum + c.debt, 0);
+
+            document.getElementById('stat-sales').innerText = formatMoney(totalSales);
+            document.getElementById('stat-profit').innerText = formatMoney(grossProfit - totalExpenses);
+            document.getElementById('stat-credit').innerText = formatMoney(totalCredit);
+            document.getElementById('stat-expenses').innerText = formatMoney(totalExpenses);
+
+            // Recent Sales
+            const salesBox = document.getElementById('recentSalesList');
+            salesBox.innerHTML = storeData.sales.length ? '' : '<p style="font-size:13px; color:#94a3b8;">Weli waxba lama iibin.</p>';
+            storeData.sales.slice(0, 8).forEach(s => {
+                salesBox.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f1f5f9;">
+                        <div>
+                            <div style="font-weight:700; font-size:13px; color:${s.type === 'credit' ? '#d97706' : '#0f172a'};">${s.customer}</div>
+                            <div style="font-size:11px; color:#64748b;">${s.items} • ${s.time}</div>
+                        </div>
+                        <div style="font-weight:800; font-size:14px; color:var(--primary-light);">${formatMoney(s.total)}</div>
+                    </div>
+                `;
+            });
+
+            // Low Stock
+            const lowBox = document.getElementById('lowStockList');
+            const lowItems = storeData.products.filter(p => p.qty <= 5);
+            lowBox.innerHTML = lowItems.length ? '' : '<p style="font-size:13px; color:#16a34a;">Dhammaan alaabtu way buuxdaa!</p>';
+            lowItems.forEach(p => {
+                lowBox.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; padding:10px; border-radius:10px; background:#fef2f2; margin-bottom:8px; font-size:12px;">
+                        <span style="font-weight:700;">${p.name}</span>
+                        <span style="font-weight:700; color:#dc2626;">${p.qty} haray</span>
+                    </div>
+                `;
+            });
+
+            // Stock Table
+            document.getElementById('stockTableBody').innerHTML = storeData.products.map(p => `
+                <tr>
+                    <td style="font-weight:700;">${p.name}</td>
+                    <td>${formatMoney(p.cost)}</td>
+                    <td>${formatMoney(p.price)}</td>
+                    <td style="color:var(--primary-light); font-weight:700;">${formatMoney(p.price - p.cost)}</td>
+                    <td><span class="badge ${p.qty <= 5 ? 'badge-red' : 'badge-green'}">${p.qty}</span></td>
+                    <td><button onclick="deleteProduct(${p.id})" style="background:none; border:none; color:#dc2626; cursor:pointer; font-weight:700;">Tirtir</button></td>
+                </tr>
+            `).join('');
+
+            // Credit Cards
+            document.getElementById('creditCardsGrid').innerHTML = storeData.customers.map(c => `
+                <div class="card" style="margin-bottom:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:10px;">
+                        <div>
+                            <div style="font-weight:700; font-size:15px;">${c.name}</div>
+                            <div style="font-size:12px; color:#64748b;">📞 ${c.phone}</div>
+                        </div>
+                        <span class="badge ${c.debt > 0 ? 'badge-red' : 'badge-green'}">${c.debt > 0 ? 'Deyn' : 'Nadiif'}</span>
+                    </div>
+                    <div style="background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px;">
+                        <div style="font-size:11px; color:#64748b;">Deynta ku hartay:</div>
+                        <div style="font-weight:800; font-size:18px; color:#d97706;">${formatMoney(c.debt)}</div>
+                    </div>
+                    <button onclick="payDebt(${c.id})" class="btn btn-primary btn-block" style="padding:8px; font-size:12px;">Ka Jar Lacag Uu Bixiyay</button>
+                </div>
+            `).join('');
+
+            // Expenses Table
+            document.getElementById('expensesTableBody').innerHTML = storeData.expenses.map(ex => `
+                <tr>
+                    <td style="font-weight:700;">${ex.title}</td>
+                    <td>${ex.date}</td>
+                    <td style="color:#dc2626; font-weight:700;">${formatMoney(ex.amount)}</td>
+                    <td><button onclick="deleteExpense(${ex.id})" style="background:none; border:none; color:#dc2626; cursor:pointer; font-weight:700;">Tirtir</button></td>
+                </tr>
+            `).join('');
+
+            renderPOSProducts();
+            renderCart();
+        }
+    </script>
+</body>
+</html>
